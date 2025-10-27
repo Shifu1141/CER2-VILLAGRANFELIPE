@@ -1,0 +1,43 @@
+{% extends 'base.html' %}
+
+{% block titulo %}Mis Eventos{% endblock %}
+
+{% block contenido %}
+
+<div class="row">
+  <div class="col-12">
+    <h1>Mis Eventos Inscritos</h1>
+    <hr>
+  </div>
+</div>
+
+<div class="row">
+
+  {% if not eventos %}
+    <div class="col-12">
+      <p class="text-center">Aún no te has inscrito a ningún evento.</p>
+      <p class="text-center"><a href="{% url 'home' %}">¡Ver eventos disponibles!</a></p>
+    </div>
+  {% endif %}
+
+  {% for evento in eventos %}
+  <div class="col-md-4 mb-3">
+    <div class="card">
+      <div class="card-body">
+        <h5 class="card-title">{{ evento.titulo }}</h5>
+        <p class="card-text">
+          <strong>Lugar:</strong> {{ evento.lugar }} <br>
+          <strong>Fecha:</strong> {{ evento.fechaHora }}
+        </p>
+        <form action="{% url 'anular_evento' evento.id %}" method="POST">
+  {% csrf_token %}
+  <button type="submit" class="btn btn-danger">Anular Inscripción</button>
+</form>
+      </div>
+    </div>
+  </div>
+  {% endfor %}
+
+</div>
+
+{% endblock %}

@@ -16,11 +16,22 @@ Including another URLconf
 """
 from django.contrib import admin
 from django.urls import path
-from core import views
-
+from core import views 
+from django.contrib.auth import views as auth_views
+from django.conf import settings
+from django.conf.urls.static import static
 
 urlpatterns = [
     path('', views.home, name="home"),
-    path('contacto/', views.contacto, name="contacto"),
+    path('registro/', views.registro, name="registro"),
     path('admin/', admin.site.urls),
+    path('login/', auth_views.LoginView.as_view(template_name='login.html'), name='login'),
+    path('logout/', views.logout_view, name='logout'),
+    path('inscribir/<int:evento_id>/', views.inscribir_evento, name='inscribir_evento'),
+    path('mis-eventos/', views.mis_eventos, name='mis_eventos'),
+    path('anular/<int:evento_id>/', views.anular_evento, name='anular_evento'),
 ]
+
+if settings.DEBUG:
+    urlpatterns += static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)
+
