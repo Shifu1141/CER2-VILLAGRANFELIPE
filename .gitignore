@@ -1,0 +1,10 @@
+# Archivos de Base de Datos
+*.sqlite3
+db.sqlite3
+
+# Carpeta de Imágenes
+/media/
+
+# Archivos de Cache de Python
+__pycache__/
+*.pyc
